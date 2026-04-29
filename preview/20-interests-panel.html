@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>html,body{margin:0;padding:0;background:var(--bg);}.card{box-sizing:border-box;padding:20px;}
+.bento{background:var(--surface);border-radius:24px;box-shadow:var(--shadow-bento);padding:20px;display:flex;flex-direction:column;gap:14px;}
+.hd{display:flex;justify-content:space-between;align-items:center;}
+.hd h2{margin:0;font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.36px;color:var(--fg1);}
+.hd img{width:18px;}
+.pills{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{height:32px;padding:6px 14px;border-radius:99px;background:transparent;font-family:var(--font-body);font-weight:500;font-size:14px;}
+.chip.py{border:2px solid var(--subj-python);color:var(--subj-python);}
+.chip.al{border:2px solid var(--subj-algorithms);color:var(--subj-algorithms);}
+.chip.ma{border:2px solid var(--subj-math);color:var(--subj-math);}
+.chip.ph{border:2px solid var(--subj-physics);color:var(--subj-physics);}
+.addbtn{height:34px;padding:0 14px;border-radius:99px;background:var(--fg3);color:#fff;font-family:var(--font-body);font-size:13px;box-shadow:var(--shadow-card);border:none;display:inline-flex;align-items:center;gap:6px;}
+.addbtn img{width:11px;filter:invert(1);}
+</style></head><body><div class="card">
+<div class="bento">
+  <div class="hd"><h2>My Interests</h2><button class="addbtn"><img src="../assets/icons/plus.svg">Add</button></div>
+  <div class="pills"><div class="chip py">Python</div><div class="chip al">Algorithms</div><div class="chip ma">Math</div><div class="chip ph">Physics</div></div>
+</div>
+</div></body></html>

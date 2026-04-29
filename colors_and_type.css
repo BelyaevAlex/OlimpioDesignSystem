@@ -1,0 +1,208 @@
+/* ============================================================
+   Olimpio — Colors & Type tokens
+   Source of truth: Figma file "Untitled.fig" (/Page-1/Html-Body)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('fonts/PlusJakartaSans-VariableFont_wght.ttf') format('truetype-variations');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ── Brand ─────────────────────────────────────────────────── */
+  --olimpio-red:          rgb(179, 27, 37);    /* primary alert / urgency */
+  --olimpio-red-ink:      rgb(179, 27, 37);
+  --olimpio-ink:          rgb(0, 0, 0);        /* Olimpio wordmark + primary text */
+
+  /* ── Neutrals (warm off-white stack) ───────────────────────── */
+  --bg:        rgb(241, 241, 239);  /* app background — warm paper */
+  --bg-sunken: rgb(240, 241, 239);  /* progress track, subtle wells */
+  --surface:   rgb(255, 255, 255);  /* cards + panels */
+  --fg1:       rgb(0, 0, 0);        /* primary text */
+  --fg2:       rgb(45, 47, 46);     /* secondary text (titles in dense cards) */
+  --fg3:       rgb(63, 63, 63);     /* dark-chip / icon neutrals + pill buttons */
+  --fg-muted:  rgb(90, 92, 90);     /* tertiary text */
+  --fg-hint:   rgb(93, 93, 93);     /* hint copy ("New day - new competitions") */
+  --border:    rgb(232, 232, 230);  /* hairlines */
+  --border-soft: rgba(172, 173, 172, 0.2);  /* card stroke */
+  --divider:   rgb(216, 216, 216);  /* search pill fill */
+  --chip-ink:  rgb(241, 241, 239);  /* label text on colored chips */
+
+  /* ── Subject palette (category chips) ──────────────────────── */
+  /* Chips use a saturated fill + the warm-paper ink for text.   */
+  --subj-algorithms: rgb(216, 118, 32);   /* amber */
+  --subj-python:     rgb(51, 126, 169);   /* cerulean */
+  --subj-ai-ml:      rgb(144, 101, 176);  /* violet */
+  --subj-math:       rgb(68, 131, 97);    /* forest */
+  --subj-biology:    rgb(159, 107, 83);   /* clay */
+  --subj-chemistry:  rgb(193, 76, 138);   /* magenta */
+  --subj-physics:    rgb(212, 76, 71);    /* brick */
+  --subj-go:         rgb(68, 131, 97);    /* reuses math forest */
+
+  /* ── Status / accent ───────────────────────────────────────── */
+  --status-urgent:   rgb(179, 27, 37);    /* <=2 days */
+  --status-warning:  rgb(255, 106, 0);    /* ~5 days — hot orange */
+  --status-ok:       rgb(68, 131, 97);    /* forest green */
+
+  /* ── Shadows (two tones — near-black and forest-black) ─────── */
+  --shadow-card:  2px 4px 15px 0px rgba(0, 0, 0, 0.2);
+  --shadow-bento: 2px 4px 15px 0px rgba(13, 15, 14, 0.2);
+  --shadow-hero:  2px 4px 40px 0px rgba(13, 15, 14, 0.2);
+  --shadow-soft:  0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+  --shadow-nav:   0px 4px 15px 0px rgba(0, 0, 0, 0.1);
+  --shadow-deep:  2px 4px 15px 0px rgba(0, 0, 0, 0.3);
+
+  /* ── Radii ─────────────────────────────────────────────────── */
+  --r-chip:   6px;     /* subject/tag chips */
+  --r-card:   12px;    /* dense inner cards */
+  --r-card-lg: 16px;   /* contest cards */
+  --r-bento: 24px;     /* hero panels */
+  --r-pill:  9999px;   /* fully-round CTA + pills */
+
+  /* ── Spacing (8px base, Figma-derived) ─────────────────────── */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* ── Type families ─────────────────────────────────────────── */
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-body:    "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Semantic type classes — match Figma spec exactly
+   ────────────────────────────────────────────────────────────── */
+
+.oli-wordmark { /* "Olimpio" brand mark */
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 28px;
+  letter-spacing: -1px;
+  color: var(--olimpio-ink);
+}
+
+.oli-h1 { /* "Hello, Alex!" */
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 36px;
+  letter-spacing: -0.6px;
+  color: var(--fg1);
+}
+
+.oli-h2 { /* "New Contests For You" bento titles */
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.4px;
+  color: var(--fg1);
+}
+
+.oli-h3 { /* card titles — "Global CodeSprint 2024", "Saved Contests" */
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: -0.36px;
+  color: var(--fg1);
+}
+
+.oli-h4 { /* dense card titles — "Quantum Physics Challenge" */
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.28px;
+  color: var(--fg2);
+}
+
+.oli-nav { /* top-nav link, Plus Jakarta Sans 16/700 */
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.4px;
+  color: var(--fg1);
+}
+
+.oli-lead { /* "New day - new competitions" */
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 36px;
+  letter-spacing: -0.6px;
+  color: var(--fg-hint);
+}
+
+.oli-body { /* card body / author */
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--fg1);
+}
+
+.oli-alert-title { /* big alert text */
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 24px;
+  color: var(--fg1);
+}
+
+.oli-caption { /* small body — "Submit final paper…" */
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--fg-muted);
+}
+
+.oli-chip-text { /* subject-chip label */
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--chip-ink);
+}
+
+.oli-button-text { /* pill CTA */
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.oli-button-text-sm { /* small pill CTA — "GO", "Register" */
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.oli-timer { /* "Ends in 2 days" */
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 15px;
+}
+
+/* Base */
+html, body {
+  background: var(--bg);
+  color: var(--fg1);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}

@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;padding:0;background:var(--bg);}
+  .card{box-sizing:border-box;padding:28px;}
+  .row{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;}
+  .col{display:flex;flex-direction:column;gap:8px;}
+  .sw{width:72px;height:72px;border-radius:12px;border:1px solid var(--border-soft);position:relative;}
+  .dot{position:absolute;right:-4px;top:-4px;width:18px;height:18px;border-radius:99px;background:var(--status-urgent);color:#fff;font-family:var(--font-body);font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-card);}
+  .bar{width:140px;height:6px;border-radius:99px;background:var(--bg-sunken);border:1px solid var(--fg1);overflow:hidden;position:relative;}
+  .fill{height:100%;border-radius:99px;}
+  .lab{font-family:var(--font-body);font-weight:500;font-size:10px;line-height:15px;}
+  .n{font-family:var(--font-body);font-weight:600;font-size:11px;color:var(--fg1);}
+  .m{font-family:ui-monospace,Menlo,monospace;font-size:9px;color:var(--fg-muted);}
+</style></head><body>
+<div class="card">
+  <div class="row">
+    <div class="col">
+      <div class="sw" style="background:var(--status-urgent)"><div class="dot">1</div></div>
+      <div class="n">Urgent</div>
+      <div class="m">B31B25 · ≤ 2 days</div>
+      <div class="bar"><div class="fill" style="width:82%;background:var(--status-urgent)"></div></div>
+      <div class="lab" style="color:var(--status-urgent);align-self:flex-end;width:140px;text-align:right">Ends in 2 days</div>
+    </div>
+    <div class="col">
+      <div class="sw" style="background:var(--status-warning)"></div>
+      <div class="n">Warning</div>
+      <div class="m">FF6A00 · ~5 days</div>
+      <div class="bar"><div class="fill" style="width:48%;background:var(--status-warning)"></div></div>
+      <div class="lab" style="color:var(--status-warning);align-self:flex-end;width:140px;text-align:right">Ends in 5 days</div>
+    </div>
+    <div class="col">
+      <div class="sw" style="background:var(--status-ok)"></div>
+      <div class="n">OK</div>
+      <div class="m">448361 · 14+ days</div>
+      <div class="bar"><div class="fill" style="width:18%;background:var(--status-ok)"></div></div>
+      <div class="lab" style="color:var(--status-ok);align-self:flex-end;width:140px;text-align:right">Ends in 14 days</div>
+    </div>
+  </div>
+</div>
+</body></html>

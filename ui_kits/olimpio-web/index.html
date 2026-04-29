@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Olimpio — UI Kit</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<style>
+  html, body { margin: 0; padding: 0; background: var(--bg); min-height: 100vh; }
+  #root { min-height: 100vh; }
+  button { font: inherit; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState } = React;
+
+/* ========== Primitives ========== */
+const SubjectChip = ({ kind, children }) => (
+  <span style={{ display:'inline-flex',alignItems:'center',height:24,padding:'4px 8px',borderRadius:6,background:`var(--subj-${kind})`,color:'var(--chip-ink)',fontFamily:'var(--font-body)',fontWeight:700,fontSize:12,lineHeight:'16px' }}>{children}</span>
+);
+const OutlineChip = ({ kind, children, onClick, active }) => (
+  <button onClick={onClick} style={{ height:34,padding:'0 14px',borderRadius:99,background:active?`var(--subj-${kind})`:'transparent',border:`2px solid var(--subj-${kind})`,color:active?'#fff':`var(--subj-${kind})`,fontFamily:'var(--font-body)',fontWeight:500,fontSize:14,lineHeight:'20px',cursor:'pointer',transition:'all 120ms ease' }}>{children}</button>
+);
+const Button = ({ variant='primary', size='md', children, onClick, icon, iconRight, style }) => {
+  const bg = variant==='danger'?'var(--olimpio-red)':variant==='ghost'?'transparent':'var(--fg3)';
+  const fg = variant==='ghost'?'var(--fg1)':'#fff';
+  const h = size==='sm'?28:size==='lg'?40:36;
+  const fs = size==='sm'?12:14;
+  return (
+    <button onClick={onClick} style={{ height:h,padding:size==='sm'?'0 16px':'0 18px',borderRadius:9999,background:bg,color:fg,border:'none',fontFamily:'var(--font-body)',fontWeight:500,fontSize:fs,lineHeight:'16px',boxShadow:variant==='ghost'?'none':'var(--shadow-card)',display:'inline-flex',alignItems:'center',gap:6,cursor:'pointer',transition:'transform 80ms ease',...style }}>
+      {icon && <img src={icon} alt="" style={{ width:11,height:11,filter:variant==='ghost'?'none':'invert(1)' }} />}
+      {children}
+      {iconRight && <img src={iconRight} alt="" style={{ width:11,height:9,filter:variant==='ghost'?'none':'invert(1)' }} />}
+    </button>
+  );
+};
+const Bookmark = ({ filled, onClick }) => (
+  <button onClick={onClick} style={{ background:'none',border:'none',padding:4,cursor:'pointer',opacity:filled?1:0.65 }} aria-label="Save">
+    <img src="../../assets/icons/bookmark.svg" style={{ width:14,height:18 }} alt="" />
+  </button>
+);
+
+/* ========== Chrome ========== */
+const Nav = ({ active, onNav, onSearch, search, notifications=1 }) => (
+  <header style={{ position:'sticky',top:0,zIndex:10,height:72,background:'var(--bg)',backdropFilter:'blur(24px)',boxShadow:'var(--shadow-nav)',display:'flex',alignItems:'center',padding:'0 32px',gap:24 }}>
+    <div className="oli-wordmark" style={{ width:90 }}>Olimpio</div>
+    <div style={{ width:311,height:36,borderRadius:200,background:'var(--divider)',display:'flex',alignItems:'center',padding:'0 16px',gap:12 }}>
+      <img src="../../assets/icons/search.svg" style={{ width:11,height:11,opacity:0.7 }} alt="" />
+      <input value={search} onChange={e=>onSearch(e.target.value)} placeholder="Search..." style={{ border:'none',background:'transparent',outline:'none',flex:1,fontFamily:'var(--font-body)',fontSize:14,color:'var(--fg1)' }} />
+    </div>
+    <nav style={{ display:'flex',gap:28,marginLeft:'auto',marginRight:16 }}>
+      {['Home','Contests','My Contests'].map(l => (
+        <button key={l} onClick={()=>onNav(l)} className="oli-nav" style={{ background:'none',border:'none',padding:0,cursor:'pointer',borderBottom:active===l?'2px solid var(--fg1)':'2px solid transparent',paddingBottom:2 }}>{l}</button>
+      ))}
+    </nav>
+    <div style={{ display:'flex',alignItems:'center',gap:12 }}>
+      <button style={{ width:36,height:36,borderRadius:99,background:'transparent',border:'none',position:'relative',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center' }} aria-label="Notifications">
+        <img src="../../assets/icons/bell.svg" style={{ width:16,height:20 }} alt="" />
+        {notifications>0 && <span style={{ position:'absolute',top:0,right:0,minWidth:18,height:18,padding:'0 5px',borderRadius:99,background:'var(--olimpio-red)',color:'#fff',fontFamily:'var(--font-body)',fontWeight:500,fontSize:11,display:'flex',alignItems:'center',justifyContent:'center' }}>{notifications}</span>}
+      </button>
+      <div style={{ width:40,height:40,borderRadius:99,background:'url(../../assets/avatar-sample.jpg) center/cover',border:'1px solid var(--border-soft)' }} />
+    </div>
+  </header>
+);
+const AlertBanner = ({ message, cta, onCta, onDismiss }) => (
+  <div style={{ borderRadius:100,border:'4px solid var(--olimpio-red)',boxShadow:'var(--shadow-card)',background:'var(--surface)',padding:'12px 16px',display:'flex',alignItems:'center',justifyContent:'space-between',gap:12 }}>
+    <div style={{ display:'flex',alignItems:'center',gap:12 }}>
+      <button onClick={onDismiss} style={{ background:'none',border:'none',cursor:'pointer',padding:4 }} aria-label="Dismiss"><img src="../../assets/icons/close.svg" style={{ width:18,height:18 }} alt="" /></button>
+      <span className="oli-alert-title">{message}</span>
+    </div>
+    <Button variant="danger" onClick={onCta}>{cta}</Button>
+  </div>
+);
+const BentoPanel = ({ title, right, shadow='bento', children, padding=24 }) => (
+  <section style={{ borderRadius:24,background:'var(--surface)',boxShadow:shadow==='hero'?'var(--shadow-hero)':'var(--shadow-bento)',padding,display:'flex',flexDirection:'column',gap:20 }}>
+    {(title||right) && <header style={{ display:'flex',justifyContent:'space-between',alignItems:'center' }}>{title && <h2 className="oli-h2" style={{ margin:0 }}>{title}</h2>}{right}</header>}
+    {children}
+  </section>
+);
+
+/* ========== Cards ========== */
+const ContestCard = ({ chips, title, organizer, endsIn, saved, onSave, onOpen }) => (
+  <article onClick={onOpen} style={{ borderRadius:16,background:'var(--surface)',border:'1px solid var(--border-soft)',boxShadow:'var(--shadow-card)',padding:20,display:'flex',flexDirection:'column',gap:16,cursor:'pointer' }}>
+    <div style={{ display:'flex',justifyContent:'space-between',alignItems:'flex-start' }}>
+      <div style={{ display:'flex',gap:8,flexWrap:'wrap' }}>{chips.map(c=><SubjectChip key={c.label} kind={c.kind}>{c.label}</SubjectChip>)}</div>
+      <Bookmark filled={saved} onClick={e=>{e.stopPropagation();onSave();}} />
+    </div>
+    <div><div className="oli-h3">{title}</div><div className="oli-body">{organizer}</div></div>
+    <div style={{ borderTop:'1px solid var(--border)',paddingTop:8,display:'flex',gap:10,alignItems:'center',fontFamily:'var(--font-body)',fontSize:14,color:'var(--fg1)' }}>
+      <img src="../../assets/icons/calendar.svg" style={{ width:14,height:14,opacity:0.8 }} alt="" />Ends in {endsIn}
+    </div>
+  </article>
+);
+const DeadlineMiniCard = ({ chips, title, detail, progress, endsIn, status='urgent' }) => {
+  const color = status==='urgent'?'var(--status-urgent)':status==='warning'?'var(--status-warning)':'var(--status-ok)';
+  return (
+    <article style={{ borderRadius:12,background:'var(--surface)',boxShadow:'var(--shadow-card)',padding:16,display:'flex',flexDirection:'column',gap:6 }}>
+      <div style={{ display:'flex',justifyContent:'space-between',alignItems:'center' }}>
+        <div style={{ display:'flex',gap:8 }}>{chips.map(c=><SubjectChip key={c.label} kind={c.kind}>{c.label}</SubjectChip>)}</div>
+        <Button size="sm" iconRight="../../assets/icons/arrow-right.svg">GO</Button>
+      </div>
+      <div style={{ display:'flex',justifyContent:'space-between',alignItems:'center',padding:'4px 0' }}>
+        <span className="oli-h4">{title}</span>
+        <img src="../../assets/icons/timer.svg" style={{ width:12,height:14 }} alt="" />
+      </div>
+      <div className="oli-caption" style={{ paddingBottom:8 }}>{detail}</div>
+      <div style={{ height:6,borderRadius:99,background:'var(--bg-sunken)',border:'1px solid var(--fg1)',overflow:'hidden' }}>
+        <div style={{ height:'100%',width:`${progress}%`,background:color,borderRadius:99 }} />
+      </div>
+      <div className="oli-timer" style={{ color,textAlign:'right' }}>Ends in {endsIn}</div>
+    </article>
+  );
+};
+const SavedContestRow = ({ title, endsIn, onRegister }) => (
+  <div style={{ borderRadius:16,background:'var(--surface)',border:'1px solid var(--border-soft)',boxShadow:'var(--shadow-deep)',padding:12,display:'flex',justifyContent:'space-between',alignItems:'center' }}>
+    <div><div className="oli-h4" style={{ color:'var(--fg1)' }}>{title}</div><div style={{ fontFamily:'var(--font-body)',fontSize:12,color:'var(--fg1)' }}>Ends in {endsIn}</div></div>
+    <Button size="sm" onClick={onRegister}>Register</Button>
+  </div>
+);
+const InterestsPanel = ({ interests, onAdd, onToggle }) => (
+  <BentoPanel title="My Interests" shadow="hero" right={<Button size="sm" icon="../../assets/icons/plus.svg" onClick={onAdd}>Add</Button>}>
+    <div style={{ display:'flex',flexWrap:'wrap',gap:8 }}>
+      {interests.map(i=><OutlineChip key={i.label} kind={i.kind} active={i.active} onClick={()=>onToggle(i.label)}>{i.label}</OutlineChip>)}
+    </div>
+  </BentoPanel>
+);
+
+/* ========== Screens ========== */
+const INITIAL_CONTESTS = [
+  { id:'cs2024', chips:[{kind:'algorithms',label:'Algorithms'},{kind:'python',label:'Python'}], title:'Global CodeSprint 2024', organizer:'TechCorp Global', endsIn:'14 days', saved:false },
+  { id:'dsh', chips:[{kind:'ai-ml',label:'AI / ML'},{kind:'math',label:'Math'}], title:'Data Science Hackathon', organizer:'University of AI', endsIn:'5 days', saved:false },
+];
+const INITIAL_POPULAR = [
+  { id:'bio', chips:[{kind:'biology',label:'Biology'},{kind:'python',label:'Python'}], title:'Genome Puzzle Open', organizer:'BioLab Collective', endsIn:'14 days', saved:true },
+  { id:'chem', chips:[{kind:'chemistry',label:'Chemistry'},{kind:'go',label:'Go'}], title:'Reaction Rally', organizer:'ChemSoc', endsIn:'5 days', saved:false },
+];
+const Dashboard = ({ onOpen }) => {
+  const [alert, setAlert] = useState(true);
+  const [contests, setContests] = useState(INITIAL_CONTESTS);
+  const [popular, setPopular] = useState(INITIAL_POPULAR);
+  const [interests, setInterests] = useState([
+    { label:'Python', kind:'python', active:true },
+    { label:'Algorithms', kind:'algorithms', active:true },
+    { label:'Math', kind:'math', active:true },
+    { label:'Physics', kind:'physics', active:true },
+  ]);
+  const toggleSave = (list, setList, id) => setList(list.map(c => c.id===id ? {...c, saved:!c.saved} : c));
+  const arrowBtn = <button style={{ background:'none',border:'none',cursor:'pointer',padding:4 }} aria-label="See all"><img src="../../assets/icons/arrow-right.svg" style={{ width:22,height:18 }} alt="" /></button>;
+  return (
+    <div style={{ display:'grid',gridTemplateColumns:'1fr 386px',gap:32,padding:32 }}>
+      <main style={{ display:'flex',flexDirection:'column',gap:32 }}>
+        <div style={{ display:'flex',justifyContent:'space-between',alignItems:'center' }}>
+          <h1 className="oli-h1" style={{ margin:0 }}>Hello, Alex!</h1>
+          <span className="oli-lead">New day – new competitions</span>
+        </div>
+        {alert && <AlertBanner message="Deadline for 'Kangur 2026' in 2 days!" cta="Review Now" onCta={()=>onOpen('kangur')} onDismiss={()=>setAlert(false)} />}
+        <BentoPanel title="New Contests For You" right={arrowBtn}>
+          <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:16 }}>
+            {contests.map(c=><ContestCard key={c.id} {...c} onSave={()=>toggleSave(contests,setContests,c.id)} onOpen={()=>onOpen(c.id)} />)}
+          </div>
+        </BentoPanel>
+        <BentoPanel title="Most Popular Now" right={arrowBtn}>
+          <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:16 }}>
+            {popular.map(c=><ContestCard key={c.id} {...c} onSave={()=>toggleSave(popular,setPopular,c.id)} onOpen={()=>onOpen(c.id)} />)}
+          </div>
+        </BentoPanel>
+      </main>
+      <aside style={{ display:'flex',flexDirection:'column',gap:32 }}>
+        <BentoPanel title="Upcoming Deadlines" right={<span style={{ display:'inline-flex',padding:'4px 8px',borderRadius:6,boxShadow:'var(--shadow-soft)',background:'var(--surface)',fontFamily:'var(--font-body)',fontWeight:700,fontSize:12,color:'var(--fg1)' }}>2 items</span>}>
+          <DeadlineMiniCard chips={[{kind:'physics',label:'Physics'}]} title="Quantum Physics Challenge" detail="Submit final paper on string theory applications." progress={82} endsIn="2 days" status="urgent" />
+          <DeadlineMiniCard chips={[{kind:'ai-ml',label:'AI / ML'},{kind:'math',label:'Math'}]} title="Quantum Physics Challenge" detail="Submit final paper on string theory applications." progress={48} endsIn="5 days" status="warning" />
+        </BentoPanel>
+        <BentoPanel title="Saved Contests" right={<button style={{ background:'none',border:'none',cursor:'pointer',fontFamily:'var(--font-body)',fontSize:12,color:'var(--fg1)' }}>View All</button>}>
+          <SavedContestRow title="Physics Challenge" endsIn="2h" onRegister={()=>onOpen('physics')} />
+        </BentoPanel>
+        <InterestsPanel interests={interests} onAdd={()=>{}} onToggle={l=>setInterests(interests.map(i=>i.label===l?{...i,active:!i.active}:i))} />
+      </aside>
+    </div>
+  );
+};
+const ContestDetail = ({ id, onBack, onRegister }) => {
+  const meta = {
+    kangur: { chips:[{kind:'math',label:'Math'}], title:'Kangur 2026', organizer:'International Mathematical Kangaroo', endsIn:'2 days', status:'urgent', progress:82, detail:'International problem-solving tournament. Pencil-and-paper multiple choice, 75 minutes.' },
+    cs2024: { chips:[{kind:'algorithms',label:'Algorithms'},{kind:'python',label:'Python'}], title:'Global CodeSprint 2024', organizer:'TechCorp Global', endsIn:'14 days', status:'ok', progress:18, detail:'Four-hour competitive programming sprint. Remote, individual entries.' },
+    dsh:    { chips:[{kind:'ai-ml',label:'AI / ML'},{kind:'math',label:'Math'}], title:'Data Science Hackathon', organizer:'University of AI', endsIn:'5 days', status:'warning', progress:48, detail:'Team hackathon on real-world tabular data. Two-person teams, 48-hour window.' },
+  }[id] || { chips:[{kind:'physics',label:'Physics'}], title:'Physics Challenge', organizer:'Olimpio Labs', endsIn:'2h', status:'urgent', progress:94, detail:'Timed problem set on classical mechanics.' };
+  const color = meta.status==='urgent'?'var(--status-urgent)':meta.status==='warning'?'var(--status-warning)':'var(--status-ok)';
+  return (
+    <div style={{ padding:32,display:'grid',gridTemplateColumns:'1fr 386px',gap:32 }}>
+      <main style={{ display:'flex',flexDirection:'column',gap:32 }}>
+        <button onClick={onBack} style={{ background:'none',border:'none',cursor:'pointer',padding:0,alignSelf:'flex-start',fontFamily:'var(--font-body)',fontSize:14,color:'var(--fg-muted)' }}>← Back to dashboard</button>
+        <div style={{ display:'flex',flexDirection:'column',gap:16 }}>
+          <div style={{ display:'flex',gap:8 }}>{meta.chips.map(c=><SubjectChip key={c.label} kind={c.kind}>{c.label}</SubjectChip>)}</div>
+          <h1 className="oli-h1" style={{ margin:0 }}>{meta.title}</h1>
+          <div className="oli-lead" style={{ color:'var(--fg-muted)' }}>{meta.organizer}</div>
+        </div>
+        <BentoPanel title="About this contest"><p className="oli-body" style={{ margin:0,maxWidth:640 }}>{meta.detail}</p></BentoPanel>
+        <BentoPanel title="Schedule">
+          <div style={{ display:'flex',flexDirection:'column',gap:12 }}>
+            {[['Registration closes',`In ${meta.endsIn}`],['Contest opens','Saturday, 09:00 UTC'],['Results announced','7 days after close']].map(([l,r]) => (
+              <div key={l} style={{ display:'flex',justifyContent:'space-between',borderBottom:'1px solid var(--border)',paddingBottom:10 }}>
+                <span className="oli-body">{l}</span><span className="oli-body" style={{ color:'var(--fg-muted)' }}>{r}</span>
+              </div>
+            ))}
+          </div>
+        </BentoPanel>
+      </main>
+      <aside style={{ display:'flex',flexDirection:'column',gap:24 }}>
+        <BentoPanel title="Register">
+          <div style={{ display:'flex',flexDirection:'column',gap:12 }}>
+            <div className="oli-caption">Registration closes in</div>
+            <div style={{ fontFamily:'var(--font-display)',fontWeight:700,fontSize:32,color }}>{meta.endsIn}</div>
+            <div style={{ height:6,borderRadius:99,background:'var(--bg-sunken)',border:'1px solid var(--fg1)',overflow:'hidden',marginTop:6 }}>
+              <div style={{ height:'100%',width:`${meta.progress}%`,background:color }} />
+            </div>
+            <Button onClick={onRegister} style={{ marginTop:8,alignSelf:'stretch',justifyContent:'center' }}>Register Now</Button>
+            <Button variant="ghost" style={{ alignSelf:'stretch',justifyContent:'center' }} icon="../../assets/icons/bookmark.svg">Save for later</Button>
+          </div>
+        </BentoPanel>
+      </aside>
+    </div>
+  );
+};
+
+function App() {
+  const [screen, setScreen] = useState('dashboard');
+  const [contestId, setContestId] = useState(null);
+  const [active, setActive] = useState('Home');
+  const [search, setSearch] = useState('');
+  return (
+    <div data-screen-label={screen==='dashboard'?'01 Dashboard':'02 Contest Detail'}>
+      <Nav active={active} onNav={l=>{setActive(l);setScreen('dashboard');}} search={search} onSearch={setSearch} notifications={1} />
+      {screen==='dashboard'
+        ? <Dashboard onOpen={id=>{setContestId(id);setScreen('detail');}} />
+        : <ContestDetail id={contestId} onBack={()=>setScreen('dashboard')} onRegister={()=>setScreen('dashboard')} />}
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
